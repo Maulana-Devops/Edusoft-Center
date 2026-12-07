@@ -1,164 +1,114 @@
-# LAPORAN KOMPETENSI LINUX-01
-## Mengoperasikan Sistem Linux Dasar
+# Laporan Aktivitas — 9 Oktober 2026
 
-**Jenis Kegiatan:** Praktik Mandiri  
-**Tanggal Kegiatan:** 10 November 2026  
-**Lingkungan Praktik:** CentOS Stream 10  
-**Perangkat:** Lenovo ThinkPad L480  
-**Kompetensi:** LINUX-01 — Mengoperasikan Sistem Linux Dasar
+## Pengembangan dan Dokumentasi Proyek Portofolio Organisasi
 
----
+**Tanggal:** 9 Oktober 2026  
+**Proyek:** `portofolio-organisasi`  
+**Fokus:** Pengembangan backend, pengujian, keamanan, visibilitas konten, repository foundation, dan sinkronisasi dokumentasi.
 
-## RINGKASAN KEGIATAN
+## 1. Ringkasan Aktivitas
 
-Kegiatan ini merupakan praktik mandiri untuk mempelajari pengoperasian sistem Linux dasar menggunakan CentOS Stream 10.
+Pada 9 Oktober 2026, kegiatan difokuskan pada pengembangan proyek portofolio organisasi melalui beberapa tahapan dalam fase A1.3.
 
-Praktik berfokus pada pengenalan lingkungan sistem, penggunaan terminal, pemeriksaan informasi sistem, pengelolaan file dan direktori, serta pengenalan hak akses file.
+Pekerjaan mencakup penguatan autentikasi administrator, pengaturan visibilitas artikel publik, pengembangan repository untuk pengelolaan data, serta sinkronisasi dokumentasi teknis dengan implementasi.
 
-Kegiatan ini bertujuan membangun pemahaman dasar mengenai administrasi sistem Linux dan penggunaan perintah terminal untuk melakukan pemeriksaan serta pengelolaan sistem.
+## 2. Penguatan Keamanan (T5 Security Foundation)
 
-**Catatan sumber kegiatan:** Kegiatan ini merupakan praktik mandiri, bukan pekerjaan implementasi pada lingkungan industri.
+Pekerjaan pertama berfokus pada fondasi keamanan aplikasi.
 
----
+Aktivitas yang dilakukan:
 
-# BAB I — PENDAHULUAN
+- Menerapkan autentikasi administrator menggunakan Bearer Token.
+- Memastikan autentikasi menggunakan pendekatan fail-closed.
+- Memvalidasi token untuk lingkungan produksi.
+- Mempersempit konfigurasi CORS agar akses lintas origin lebih terkontrol.
 
-## 1.1 Latar Belakang
+Hasil pengujian yang tercatat:
+- 568 unit test berhasil.
+- 25 pengujian khusus T5 berhasil.
+- Pemeriksaan Ruff dan diff dinyatakan bersih.
 
-Linux merupakan sistem operasi yang banyak digunakan dalam lingkungan server, jaringan, komputasi, dan infrastruktur teknologi informasi.
+## 3. Implementasi Public Visibility (T1)
 
-Penguasaan operasi dasar Linux menjadi salah satu kemampuan penting bagi tenaga teknis di bidang Teknologi Jaringan Komputer dan Telekomunikasi (TJKT).
+Tahap berikutnya adalah mengatur visibilitas artikel dan program pada sisi publik.
 
-Melalui praktik ini, peserta mempelajari penggunaan terminal Linux, pengenalan sistem, struktur direktori, serta pengelolaan file dan direktori.
+Perubahan utama:
 
-## 1.2 Tujuan Kegiatan
+- Repository artikel difilter menggunakan `ArticleStatus.PUBLISHED`.
+- Artikel dengan status draft, completed, cancelled, dan archived tidak ditampilkan pada daftar publik.
+- Pengujian unit dan integrasi diperbarui untuk memastikan aturan visibilitas diterapkan secara konsisten.
+- Perilaku endpoint dibedakan antara data yang tidak ditemukan dan konten yang tersedia tetapi belum memiliki media.
 
-1. Mengenal lingkungan sistem operasi CentOS Stream 10.
-2. Memahami penggunaan terminal Linux.
-3. Mengetahui informasi sistem dan kernel.
-4. Memahami struktur direktori Linux.
-5. Melakukan pengelolaan file dan direktori.
-6. Mengenal konsep dasar hak akses file Linux.
+Hasil verifikasi:
+- 580 unit test berhasil.
+- 110 integration test berhasil.
+- Pemeriksaan Ruff dan diff bersih.
+- Tidak diperlukan perubahan database atau migration.
 
-## 1.3 Ruang Lingkup
+T1 dinyatakan selesai setelah pemeriksaan terhadap daftar artikel dan program publik, urutan repository, perilaku 404, serta respons `200 []` untuk konten published tanpa media.
 
-Ruang lingkup kegiatan meliputi:
+## 4. Repository Foundation (T2)
 
-- Pengenalan sistem operasi Linux.
-- Penggunaan perintah terminal.
-- Pemeriksaan informasi sistem.
-- Navigasi direktori.
-- Pengelolaan file dan direktori.
-- Pemeriksaan hak akses file.
+Setelah T1, pekerjaan dilanjutkan pada fondasi repository untuk pengelolaan data.
 
-## 1.4 Kompetensi yang Dicapai
+Implementasi yang diselesaikan:
 
-Kompetensi yang menjadi fokus kegiatan adalah kemampuan mengoperasikan sistem Linux dasar melalui terminal serta memahami struktur dan pengelolaan file pada sistem Linux.
+- Menambahkan `DuplicateSlugError`.
+- Mengimplementasikan operasi `create` dan `update` pada concrete repository.
+- Mempertahankan slug sebagai identitas yang immutable.
+- Menerjemahkan konflik slug menjadi domain error.
+- Menambahkan pengujian untuk memastikan proses rollback berjalan sesuai harapan.
 
----
+Hasil pengujian:
+- 602 unit test berhasil.
+- 123 integration test berhasil.
+- Tidak diperlukan perubahan schema atau migration.
 
-# BAB II — LANDASAN TEORI
+## 5. Sinkronisasi Dokumentasi (T4 Division Authoring)
 
-## 2.1 Sistem Operasi Linux
+Pada tahap dokumentasi, dilakukan penyesuaian terhadap dokumen arsitektur dan keputusan teknis agar sesuai dengan implementasi Division Authoring.
 
-Linux merupakan sistem operasi berbasis kernel Linux yang digunakan pada berbagai perangkat, mulai dari komputer pribadi hingga server.
+Dokumen yang diperbarui:
 
-Distribusi Linux menyediakan kernel, utilitas sistem, pengelola paket, dan perangkat lunak pendukung untuk menjalankan sistem operasi.
+1. `docs/architecture/entity-identity.md`
+2. `docs/architecture/content-management-boundary.md`
+3. `docs/decisions/0001-division-authoring.md`
 
-## 2.2 CentOS Stream 10
+Pokok dokumentasi:
 
-CentOS Stream 10 merupakan distribusi Linux yang berada dalam aliran pengembangan Red Hat Enterprise Linux.
+- Slug Division ditentukan secara eksplisit dan bersifat immutable.
+- Mendukung proses create dan partial update.
+- Operasi administrasi dilindungi autentikasi.
+- Tidak menambahkan operasi DELETE.
+- Tidak mengubah lifecycle, seed, media, maupun kontrak endpoint publik yang sudah ada.
 
-Distribusi ini dapat digunakan untuk mempelajari administrasi sistem, pengelolaan layanan, jaringan, dan penggunaan perangkat lunak berbasis Linux.
+Setelah dokumentasi disinkronkan, pekerjaan diarahkan menuju audit integrasi lintas fase A1.3.
 
-## 2.3 Terminal Linux
+## 6. Hasil yang Dicapai
 
-Terminal merupakan antarmuka berbasis teks yang digunakan untuk berinteraksi dengan sistem operasi melalui perintah.
+Secara keseluruhan, aktivitas 9 Oktober menghasilkan beberapa capaian:
 
-Beberapa perintah dasar Linux:
-
-| Perintah | Fungsi |
+| Area | Hasil |
 |---|---|
-| `pwd` | Menampilkan direktori kerja saat ini |
-| `ls` | Menampilkan isi direktori |
-| `cd` | Berpindah direktori |
-| `mkdir` | Membuat direktori |
-| `touch` | Membuat file kosong |
-| `cp` | Menyalin file |
-| `mv` | Memindahkan atau mengganti nama file |
-| `rm` | Menghapus file |
-| `cat` | Menampilkan isi file |
-| `stat` | Menampilkan informasi file |
+| Security | Fondasi autentikasi administrator dan pembatasan CORS |
+| Public Visibility | Filter artikel dan program berdasarkan status published |
+| Repository | Operasi create/update dan penanganan konflik slug |
+| Testing | Unit test dan integration test berhasil pada setiap tahap |
+| Documentation | Sinkronisasi dokumen arsitektur dan ADR |
+| Database | Tidak ada perubahan schema atau migration |
 
-## 2.4 Struktur Direktori Linux
+## 7. Tahap Selanjutnya
 
-Linux menggunakan struktur direktori berbentuk hierarki dengan direktori root (`/`) sebagai direktori tertinggi.
+Setelah pekerjaan implementasi dan dokumentasi, tahapan berikutnya adalah Cross-Phase Integration Audit A1.3.
 
-Contoh direktori penting:
+Audit tersebut bertujuan memeriksa keterhubungan implementasi T1 sampai T5, konsistensi kontrak antarbagian, dan kesesuaian dokumentasi dengan implementasi.
 
-| Direktori | Fungsi |
-|---|---|
-| `/` | Direktori utama |
-| `/home` | Direktori pengguna |
-| `/etc` | Konfigurasi sistem |
-| `/var` | Data yang berubah selama operasi sistem |
-| `/usr` | Program dan data pendukung |
-| `/tmp` | File sementara |
-| `/root` | Direktori home pengguna root |
+Pekerjaan lanjutan tetap mengikuti batasan dan persetujuan pada setiap tahap.
 
-## 2.5 Hak Akses File
+## 8. Kesimpulan
 
-Linux memiliki sistem permission untuk mengatur hak akses terhadap file dan direktori.
+Pada 9 Oktober 2026, kegiatan pengembangan proyek portofolio organisasi mencakup fondasi keamanan, pengaturan visibilitas konten publik, pengembangan repository, serta sinkronisasi dokumentasi teknis.
 
-Terdapat tiga kelompok utama:
+Pengujian dilakukan pada setiap tahap untuk memastikan perubahan tidak merusak fungsi yang sudah tersedia. Selain itu, keputusan untuk tidak mengubah schema database menunjukkan bahwa pekerjaan difokuskan pada implementasi aplikasi dan konsistensi arsitektur tanpa memperluas perubahan ke struktur database.
 
-- **Owner:** Pemilik file.
-- **Group:** Kelompok pemilik file.
-- **Others:** Pengguna lain.
-
-Jenis permission:
-
-- `r` — Read, hak membaca.
-- `w` — Write, hak mengubah.
-- `x` — Execute, hak menjalankan atau menelusuri direktori.
-
----
-
-# BAB III — PELAKSANAAN KEGIATAN
-
-## 3.1 Identitas Lingkungan Praktik
-
-| Komponen | Keterangan |
-|---|---|
-| Sistem operasi | CentOS Stream 10 |
-| Perangkat | Lenovo ThinkPad L480 |
-| RAM | 8 GB |
-| Penyimpanan | SSD 256 GB |
-| Sumber kegiatan | Praktik mandiri |
-| Tanggal | 10 November 2026 |
-
-## 3.2 Alat dan Bahan
-
-1. Laptop Lenovo ThinkPad L480.
-2. Sistem operasi CentOS Stream 10.
-3. Terminal Linux.
-4. Perintah bawaan Linux.
-
-## 3.3 Kegiatan Industri
-
-Tidak terdapat kegiatan implementasi industri yang diklaim dalam laporan ini.
-
-Seluruh aktivitas yang dibahas pada laporan ini berasal dari praktik mandiri.
-
-## 3.4 Praktik Mandiri
-
-### A. Pemeriksaan Informasi Sistem
-
-Praktik dilakukan untuk mengenali identitas sistem operasi dan lingkungan Linux.
-
-Perintah yang digunakan:
-
-```bash
-hostnamectl
-uname -r
-cat /etc/os-release
+Aktivitas ini menjadi bagian dari pengembangan bertahap proyek portofolio organisasi pada fase A1.3.
